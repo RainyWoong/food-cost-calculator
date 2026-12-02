@@ -247,6 +247,14 @@ table.cmp{width:100%; border-collapse:collapse; margin-top:11px; font-size:12.5p
 .tips li b{color:var(--ink);}
 .foot{margin:0 4px; font-size:11px; color:var(--hint); font-weight:600; line-height:1.65;}
 
+/* ── 만든 곳 · 출처 ─────────────────────────── */
+.credit{margin:22px 2px 0; padding:18px 16px 20px; border-top:1px solid var(--line); text-align:center;}
+.credit .made{font-size:12.5px; color:var(--sub); font-weight:700; letter-spacing:-0.2px;}
+.credit .made b{color:var(--ink); font-weight:800;}
+.credit .link{display:inline-flex; align-items:center; gap:4px; margin-left:6px; min-height:32px; padding:0 11px; border-radius:999px; background:#fff; box-shadow:inset 0 0 0 1.5px #e5e8eb; color:var(--blue2); font-size:11.5px; font-weight:800; text-decoration:none; vertical-align:middle;}
+.credit .link:hover{background:#f5f9ff;}
+.credit .guard{margin:9px 0 0; font-size:11px; color:var(--hint); font-weight:700; letter-spacing:-0.1px;}
+
 /* ── 하단 바 · 토스트 ─────────────────────────── */
 .mbar{position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; align-items:center; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.97); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--line); box-shadow:0 -6px 22px rgba(17,24,39,.06); transition:transform .2s ease;}
 .mbar .lb{font-size:10px; font-weight:800; color:var(--hint); line-height:1.3;}
@@ -456,6 +464,11 @@ body.at-result .mbar{transform:translateY(130%);}
     <b>※ 월세·관리비·공과금·인건비·세금은 제외한 '한 그릇 마진' 기준이에요.</b>
     실제 순수익은 매장 고정비·세금을 따로 감안해 주세요.
   </section>
+
+  <footer class="credit">
+    <span class="made">제작 · 공유: <b>머문자리</b><a class="link" href="https://blog.naver.com/cwh7303" target="_blank" rel="noopener noreferrer">블로그 바로가기 ↗</a></span>
+    <p class="guard">무단 도용 및 재배포 금지</p>
+  </footer>
 </div>
 
 <div class="mbar" id="mbar">
