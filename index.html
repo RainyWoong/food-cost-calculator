@@ -40,6 +40,7 @@ h1{margin:12px 0 6px; font-size:clamp(25px,4.6vw,36px); font-weight:800; letter-
 .samples .chips{flex-wrap:wrap; overflow:visible;}
 .samples-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 2px 7px;}
 .samples-head .samples-lb{margin:0;}
+.samples-note{margin:8px 2px 0; font-size:11.5px; color:var(--hint); font-weight:600; line-height:1.5;}
 .reset-link{font-size:11.5px; font-weight:800; color:var(--hint); text-decoration:underline; text-underline-offset:3px; min-height:32px; padding:0 2px;}
 .reset-link:hover{color:var(--sub);}
 .chips{display:flex; gap:7px; overflow-x:auto; padding:2px 2px 4px; scrollbar-width:none;}
@@ -287,14 +288,13 @@ body.at-result .mbar{transform:translateY(130%);}
     <p class="lead">재료비 · 포장재 · 배달앱 수수료를 모두 반영해 <b>한 그릇에 실제 얼마 남는지</b> 계산해요.</p>
     <div class="samples">
       <div class="samples-head">
-        <span class="samples-lb">샘플로 먼저 해 보기</span>
+        <span class="samples-lb">예시로 먼저 해 보기</span>
         <button class="reset-link" data-act="reset">전부 지우기</button>
       </div>
       <div class="chips">
-        <button class="chip" data-act="sample" data-key="jeongyuk">제육볶음 도시락</button>
-        <button class="chip" data-act="sample" data-key="donkatsu">돈까스 도시락</button>
-        <button class="chip" data-act="sample" data-key="kimchi">김치볶음밥</button>
+        <button class="chip" data-act="sample" data-key="jeongyuk">제육볶음 도시락 예시</button>
       </div>
+      <p class="samples-note">한 번에 메뉴 1개씩 확인하는 참고용 계산기예요.</p>
     </div>
     <p class="privacy">🔒 입력한 값은 내 브라우저에만 저장되고 어디로도 보내지 않아요.</p>
   </header>
@@ -455,7 +455,7 @@ body.at-result .mbar{transform:translateY(130%);}
         </ul>
       </section>
 
-      <p class="foot">이 계산기는 참고용이에요. 실제 수수료·배달비·세금은 계약과 매출 구간에 따라 달라지니 정산서를 기준으로 확인해 주세요. 요율 기준: 2026년 11월 공개 요율과 실제 정산서.</p>
+      <p class="foot">이 계산기는 한 번에 메뉴 1개씩 원가·마진을 확인하는 참고용 계산기예요. 여러 메뉴를 저장해 두는 프로그램이 아니에요. 실제 수수료·배달비·세금은 계약과 매출 구간에 따라 달라지니 정산서를 기준으로 확인해 주세요. 요율 기준: 2026년 11월 공개 요율과 실제 정산서.</p>
 
     </div>
   </div>
@@ -554,7 +554,7 @@ function emptyState(){
 }
 var state = emptyState();
 
-/* ────────── 샘플 ────────── */
+/* ────────── 예시(제육볶음 도시락 1개) ────────── */
 var SAMPLE_DEFS = {
   jeongyuk: {
     menu:'제육볶음 도시락', price:11900,
@@ -569,33 +569,6 @@ var SAMPLE_DEFS = {
       ['식용유', 6500, 900, 'mL', 100, 10]
     ],
     packs:[['도시락 용기(3칸)', 170000, 500, 1], ['수저 세트', 70000, 1000, 1], ['비닐봉투', 50000, 1000, 1], ['소스컵', 30000, 1000, 1]]
-  },
-  donkatsu: {
-    menu:'돈까스 도시락', price:13900,
-    rows:[
-      ['돼지고기 등심', 15900, 1000, 'g', 92, 140],
-      ['빵가루', 3500, 1000, 'g', 100, 25],
-      ['밀가루', 2200, 3000, 'g', 100, 15],
-      ['계란', 4800, 10, '개', 100, 1],
-      ['양배추', 2500, 1200, 'g', 85, 50],
-      ['돈까스 소스', 7800, 1000, 'g', 100, 30],
-      ['쌀', 60000, 10000, 'g', 100, 110],
-      ['식용유', 6500, 900, 'mL', 100, 80]
-    ],
-    packs:[['도시락 용기(3칸)', 170000, 500, 1], ['수저 세트', 70000, 1000, 1], ['비닐봉투', 50000, 1000, 1], ['소스컵', 30000, 1000, 1]]
-  },
-  kimchi: {
-    menu:'김치볶음밥', price:8900,
-    rows:[
-      ['쌀', 60000, 10000, 'g', 100, 100],
-      ['김치', 12000, 10000, 'g', 100, 70],
-      ['대파', 3980, 1000, 'g', 80, 15],
-      ['식용유', 6500, 900, 'mL', 100, 15],
-      ['계란', 4800, 10, '개', 100, 1],
-      ['소시지', 9900, 1000, 'g', 100, 30],
-      ['고추장', 9900, 1000, 'g', 100, 10]
-    ],
-    packs:[['용기', 150000, 500, 1], ['수저 세트', 70000, 1000, 1], ['비닐봉투', 50000, 1000, 1]]
   }
 };
 
@@ -1201,7 +1174,7 @@ document.body.addEventListener('click', function(e){
     state.recipe = sample.recipe;
     state.packs = sample.packs;
     renderAll(); save();
-    toast('샘플을 불러왔어요. 숫자를 바꾸면 바로 다시 계산돼요.');
+    toast('예시를 불러왔어요. 숫자를 바꾸면 바로 다시 계산돼요.');
     window.scrollTo({top: 0, behavior: 'smooth'});
   } else if (act === 'reset'){
     if (!window.confirm('입력한 내용을 모두 지울까요?')) return;
